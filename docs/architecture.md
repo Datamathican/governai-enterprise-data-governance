@@ -1,0 +1,7 @@
+# Architecture and validation
+
+The fictional catalogue is the source of truth. Each entry has an ID, term, definition, field, rule type and policy. TF-IDF unigram/bigram vectors and cosine similarity rank entries. A fixed 0.12 cutoff abstains on low similarity. Drafts copy source text, so citations identify the exact source. Duplicate candidates use a separate 0.35 cutoff; neither threshold is tuned on independent data.
+
+SQL templates identify failing rows for completeness, nonnegative values, binary flags, ISO dates and uniqueness within a single snapshot. Only known fields are accepted. Approval reconstructs the canonical rule and rejects modifications. Execution reconstructs it again. The example is a local SQLite connection, not a production permission boundary; reviewer identity is a plain string. Production needs authenticated roles, immutable approval records, least-privilege read-only execution, masking and query limits.
+
+Input screening is a small regex demonstration, not comprehensive prompt-injection protection. No untrusted document ingestion or LLM execution occurs. A future LLM adapter should treat retrieved content as data, enforce structured output, validate citations and never execute generated SQL directly. Evaluate on independently labelled paraphrases, ambiguous queries, adversarial inputs and out-of-domain questions. Track precision, recall, MRR, abstention coverage and false acceptance. Use an independently reviewed benchmark for claims about quality.

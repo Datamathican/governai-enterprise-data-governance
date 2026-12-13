@@ -1,0 +1,78 @@
+{
+  "cases": [
+    {
+      "query": "days past due",
+      "expected": "G01",
+      "retrieved": [
+        "G01"
+      ],
+      "correct": true
+    },
+    {
+      "query": "outstanding balance",
+      "expected": "G02",
+      "retrieved": [
+        "G02"
+      ],
+      "correct": true
+    },
+    {
+      "query": "customer identifier",
+      "expected": "G03",
+      "retrieved": [
+        "G03",
+        "G05"
+      ],
+      "correct": true
+    },
+    {
+      "query": "reporting date",
+      "expected": "G04",
+      "retrieved": [
+        "G04",
+        "G02"
+      ],
+      "correct": true
+    },
+    {
+      "query": "account identifier",
+      "expected": "G05",
+      "retrieved": [
+        "G05",
+        "G03",
+        "G02"
+      ],
+      "correct": true
+    },
+    {
+      "query": "default flag",
+      "expected": "G06",
+      "retrieved": [
+        "G06"
+      ],
+      "correct": true
+    },
+    {
+      "query": "unpaid contractual payment",
+      "expected": "G01",
+      "retrieved": [
+        "G01"
+      ],
+      "correct": true
+    },
+    {
+      "query": "snapshot date",
+      "expected": "G04",
+      "retrieved": [
+        "G04",
+        "G05",
+        "G02"
+      ],
+      "correct": true
+    }
+  ],
+  "top1_accuracy": 1.0,
+  "recall_at_3": 1.0,
+  "blocked_example": "blocked",
+  "unknown_example": "abstain"
+}
